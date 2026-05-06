@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Provider Service Coverage Analysis — VAT & EPR</title>
+  <title>Provider Coverage Analysis — Adjusted View (with N/A)</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -25,8 +25,8 @@
 
   <div class="page-header">
     <div class="page-header-inner">
-      <h1>Service Component Coverage Analysis</h1>
-      <p class="page-desc">Provider coverage rates by service × country. Shows % of providers offering each service (Y or Y-with-conditions), % explicitly not offering (N), and % with no data.</p>
+      <h1>Service Component Coverage Analysis — Adjusted View</h1>
+      <p class="page-desc">Same as base view, but cells where at least one provider's comments indicate the service is <strong>not required / not applicable</strong> for that country are tagged as "N/A" instead of showing percentages.</p>
     </div>
   </div>
 
@@ -36,6 +36,7 @@
     <div class="legend-item"><span class="legend-dot orange"></span> Low coverage (25–49%)</div>
     <div class="legend-item"><span class="legend-dot red"></span> Very low coverage (&lt;25%)</div>
     <div class="legend-item"><span class="legend-dot gray"></span> No data / Blank</div>
+    <div class="legend-item"><span class="legend-dot na"></span> Not Applicable (per provider comments)</div>
   </div>
 
   <div class="main-content">
@@ -45,6 +46,7 @@
   </div>
 
   <script src="data.js"></script>
+  <script src="na_rules.js"></script>
   <script src="engine.js"></script>
 </body>
 </html>

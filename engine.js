@@ -64,10 +64,25 @@ function renderTable(results, countryCodes, containerId) {
       html += '<tr><td>' + row.service.name + '</td>';
       for (var ci2 = 0; ci2 < row.countries.length; ci2++) {
         var c = row.countries[ci2];
-        var cls = getCellClass(c.yPct);
-        html += '<td><div class="tooltip"><span class="cell ' + cls + '">' + c.yPct + '%</span>';
-        html += '<span class="tooltip-text">Yes: ' + c.yCount + '/' + c.total + ' (' + c.yPct + '%) | No: ' + c.nCount + ' (' + c.nPct + '%) | Blank: ' + c.blankCount + ' (' + c.blankPct + '%)</span>';
-        html += '</div></td>';
+        var isNA = false;
+        if (containerId === 'vat-section' && typeof VAT_NOT_APPLICABLE !== 'undefined') {
+          var naList = VAT_NOT_APPLICABLE[row.service.code];
+          if (naList && naList.indexOf(ci2) !== -1) isNA = true;
+        }
+        if (containerId === 'epr-section' && typeof EPR_NOT_APPLICABLE !== 'undefined') {
+          var naList2 = EPR_NOT_APPLICABLE[row.service.code];
+          if (naList2 && naList2.indexOf(ci2) !== -1) isNA = true;
+        }
+        if (isNA) {
+          html += '<td><div class="tooltip"><span class="cell na-cell">N/A</span>';
+          html += '<span class="tooltip-text">Not Applicable - provider comments indicate this service is not required for this country</span>';
+          html += '</div></td>';
+        } else {
+          var cls = getCellClass(c.yPct);
+          html += '<td><div class="tooltip"><span class="cell ' + cls + '">' + c.yPct + '%</span>';
+          html += '<span class="tooltip-text">Yes: ' + c.yCount + '/' + c.total + ' (' + c.yPct + '%) | No: ' + c.nCount + ' (' + c.nPct + '%) | Blank: ' + c.blankCount + ' (' + c.blankPct + '%)</span>';
+          html += '</div></td>';
+        }
       }
       html += '</tr>';
     }
